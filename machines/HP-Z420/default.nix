@@ -47,12 +47,6 @@ in {
       fsType = "zfs";
     };
 
-    "/home/steam" = {
-      device = "/dev/mapper/data-steam";
-      fsType = "ext4";
-      options = [ "nofail" "defaults" ];
-    };
-
     "/boot/esp" = {
       device = "/dev/disk/by-uuid/BAA5-3E52";
       fsType = "vfat";
@@ -110,13 +104,6 @@ in {
         };
         root-metadata-2 = {
           device = "/dev/disk/by-uuid/bab48222-f09d-400b-973f-021140721467";
-          # Supposed to increase performance of SSDs
-          bypassWorkqueues = true;
-          allowDiscards = true;
-          crypttabExtraOpts = [ "tries=0" ];
-        };
-        data = {
-          device = "/dev/disk/by-uuid/4aa3665c-d3f1-4e03-923c-7214f4e01cf8";
           # Supposed to increase performance of SSDs
           bypassWorkqueues = true;
           allowDiscards = true;
@@ -225,8 +212,6 @@ in {
   };
 
   local.services.immich.enable = true;
-
-  local.services.steam.enable = true;
 
   # Libvirt
   virtualisation.libvirtd = {
