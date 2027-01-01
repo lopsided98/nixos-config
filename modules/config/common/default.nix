@@ -66,6 +66,8 @@
     # A subset of these are re-added in the standard profile
     defaultPackages = [ ];
   };
+  # vim is the default editor instead
+  programs.nano.enable = lib.mkDefault false;
 
   # Select internationalisation properties.
   console.keyMap = "us";
